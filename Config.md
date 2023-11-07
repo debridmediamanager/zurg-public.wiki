@@ -16,6 +16,7 @@ Here are the primary configurations:
 
 - `zurg`: Configuration version. E.g., `v1`.
 - `token`: Your RD API token. [Get it here](https://real-debrid.com/apitoken).
+- `host`: The host to bind it to (default is `[::]`).
 - `port`: Port number (default is `9999`).
 - `concurrent_workers`: Number of concurrent workers (default is `10`).
 - `check_for_changes_every_secs`: Time interval for checking changes (default is `15` seconds).
@@ -26,6 +27,7 @@ Here are the primary configurations:
 ```yaml
 zurg: v1
 token: YOUR_RD_API_TOKEN
+host: "[::]"
 port: 9999
 concurrent_workers: 10
 check_for_changes_every_secs: 15

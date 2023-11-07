@@ -23,6 +23,7 @@ Here are the primary configurations:
 - `info_cache_time_hours`: Cache time for info (default is `12` hours).
 - `enable_repair`: Set to `true` if you want Zurg to repair your torrents. Important: Only ONE instance of Zurg should have this enabled.
 - `network_buffer_size`: You can play around this value and see if there's any performance gain when streaming files. Common values are `16384` for 16KB, `32768` for 32KB (default), so on...
+- `retain_folder_name_extension`: If `true` you will see torrent folder names with file extension suffix when it contains a single file. Useful for those using a third-party symlinking tool like `rdt-client` as it requires the integrity of the filename.
 
 ```yaml
 zurg: v1
@@ -34,6 +35,7 @@ check_for_changes_every_secs: 15
 info_cache_time_hours: 12
 enable_repair: true
 network_buffer_size: 32768
+retain_folder_name_extension: false
 ```
 
 ## Directory Definitions and Filters

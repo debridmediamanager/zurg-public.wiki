@@ -2,7 +2,7 @@
 
 This wiki is for a tool called `zurg`, a self-hosted Real-Debrid webdav server written from scratch, alternative to rclone_rd
 
-As of November 2023, `zurg` is [still in beta](./History.md)!
+As of November 2023, `zurg` is [still in beta](./History)!
 
 ## What does zurg do?
 

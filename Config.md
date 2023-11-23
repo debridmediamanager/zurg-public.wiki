@@ -10,33 +10,51 @@ Welcome to the Zurg Configuration guide. This document will help you set up and 
 4. [Regex](#regex)
 5. [Library Update Trigger](#library-update-trigger)
 
-## Basic Configuration
-
-Here are the primary configurations:
-
-- `zurg`: Configuration version. E.g., `v1`.
-- `token`: Your RD API token. [Get it here](https://real-debrid.com/apitoken).
-- `host`: The host to bind it to (default is `[::]`).
-- `port`: Port number (default is `9999`).
-- `concurrent_workers`: Number of concurrent workers (default is `10`).
-- `check_for_changes_every_secs`: Time interval for checking changes (default is `15` seconds).
-- `info_cache_time_hours`: Cache time for info (default is `12` hours).
-- `enable_repair`: Set to `true` if you want Zurg to repair your torrents. Important: Only ONE instance of Zurg should have this enabled.
-- `network_buffer_size`: You can play around this value and see if there's any performance gain when streaming files. Common values are `16384` for 16KB, `32768` for 32KB (default), so on...
-- `retain_folder_name_extension`: If `true` you will see torrent folder names with file extension suffix when it contains a single file. Useful for those using a third-party symlinking tool like `rdt-client` as it requires the integrity of the filename.
+Here's a sample version of a Zurg configuration:
 
 ```yaml
 zurg: v1
 token: YOUR_RD_API_TOKEN
+
 host: "[::]"
 port: 9999
-concurrent_workers: 10
+concurrent_workers: 100
 check_for_changes_every_secs: 15
-info_cache_time_hours: 12
+
 enable_repair: true
-network_buffer_size: 32768
 retain_folder_name_extension: false
+retain_rd_torrent_name: false
+on_library_update: |
+  for arg in "$@"
+  do
+      echo "detected update on: $arg"
+  done
+
+network_buffer_size: 32768
+preferred_hosts:
+  - 62.download.real-debrid.cloud
+  - 63.download.real-debrid.cloud
+  - 64.download.real-debrid.cloud
+  - 65.download.real-debrid.cloud
+  - 66.download.real-debrid.cloud
 ```
+
+In this configuration:
+
+- `zurg`: This represents the configuration version. For this example, it's set to `v1`.
+- `token`: This is where you place your Real-Debrid API token. Replace `YOUR_RD_API_TOKEN` with your actual token.
+- `host`: This is the host to bind to, the default is `[::]`, which represents all available interfaces.
+- `port`: This is the port number that Zurg will listen on. The default is `9999`.
+- `concurrent_workers`: This sets the number of concurrent workers that Zurg will utilize. In this example, it's set to `100`.
+- `check_for_changes_every_secs`: This is the time interval in seconds for checking for changes. The default is `15` seconds.
+- `enable_repair`: If set to `true`, Zurg will attempt to repair your torrents. It's important that only one instance of Zurg has this enabled.
+- `retain_folder_name_extension`: If `true`, torrent folder names will contain file extension suffixes when they contain a single file. This is useful for those using a third-party symlinking tool like `rdt-client` as it requires the integrity of the filename. The default is `false`.
+- `retain_rd_torrent_name`: If set to `true`, the original name of the torrent file from Real-Debrid will be retained. This is useful if you want to preserve the original file names for any reason. The default is `false`.
+- `on_library_update`: This is a script that runs when a library update is detected. In this example, the script simply logs the directories that have been updated.
+- `network_buffer_size`: This sets the network buffer size. You can experiment with this value to see if it affects performance when streaming files. Common values are `16384` for 16KB and `32768` for 32KB (which is the default).
+- `preferred_hosts`: This is a list of preferred hosts for downloading files. It should be left empty unless you know what you're doing. Incorrect usage can lead to slower downloads or even failures.
+
+**Warning**: The `preferred_hosts` option is an advanced setting and should only be used if you are sure about what you're doing. Incorrect usage can lead to slower downloads or even failures. If you're not sure, it's recommended to leave this option empty. In this example, a list of preferred hosts is provided, but it's generally recommended to leave this empty unless you have a specific reason for preferring certain hosts.
 
 ## Directory Definitions and Filters
 
@@ -64,11 +82,20 @@ directories:
 
 You can use the following filters:
 
+- `id`: Matches the unique identifier of a torrent.
 - `regex`: Regular expression matching.
+- `not_regex`: Regular expression that should not match.
 - `contains`: Checks if the string contains the specified substring.
 - `contains_strict`: Same as `contains`, but case-sensitive.
 - `not_contains`: Opposite of `contains`.
 - `not_contains_strict`: Opposite of `contains_strict`.
+- `any_file_inside_regex`: Matches file names inside the torrent using regex.
+- `any_file_inside_not_regex`: Matches file names inside the torrent that should not match the regex.
+- `any_file_inside_contains`: Checks if any file inside the torrent contains the specified substring.
+- `any_file_inside_contains_strict`: Same as above, but case-sensitive.
+- `any_file_inside_not_contains`: Checks if any file inside the torrent does not contain the specified substring.
+- `any_file_inside_not_contains_strict`: Same as above, but case-sensitive.
+- `has_episodes`: If true, matches torrents that contain a sequence of episodes.
 
 ## Advanced Filtering
 
@@ -77,21 +104,18 @@ For more complex conditions, use the `and` & `or` filters:
 - `and`: All conditions inside must be true.
 - `or`: At least one condition inside must be true.
 
-Additionally, you can specify conditions for files inside a torrent:
-
-- `any_file_inside_regex`: Matches file names inside the torrent using regex.
-- `any_file_inside_contains`: Checks if any file inside the torrent contains the specified substring.
-- `any_file_inside_contains_strict`: Same as above, but case-sensitive.
-
 ```yaml
 filters:
+  - id: torrentID
   - regex: /example/i
+  - not_regex: /notexample/i
   - and:
     - contains: keyword1
     - not_contains: keyword2
   - or:
     - contains_strict: Keyword3
     - any_file_inside_regex: /pattern/i
+    - any_file_inside_not_regex: /notpattern/i
 ```
 
 ### Important Considerations
@@ -102,11 +126,10 @@ filters:
 
  ```yaml
  filters:
-   - or:
-     - not_contains: keyword1
-     - regex: /pattern/i
-     - contains: keyword2
-     - contains_strict: Keyword3
+    - not_contains: keyword1
+    - regex: /pattern/i
+    - contains: keyword2
+    - contains_strict: Keyword3
  ```
 
 In this scenario, a torrent might match if it doesn't contain `keyword1` or if it matches the regex pattern, or if it contains `keyword2`, or if it strictly contains `Keyword3`. This can lead to torrents being included that you might not have anticipated.
@@ -121,13 +144,9 @@ You can append flags after the pattern to change how the pattern behaves:
 
 - `i`: Case-Insensitive. It allows the pattern to match strings regardless of their case. For example, `/abc/i` matches "abc", "ABC", "aBc", etc.
 
-- `m`: Multiline mode. It allows `^` and `$` to match the start/end of each line in a string and not just the start/end of the entire string.
-
-- `s`: Dot matches newline. It allows `.` to match newlines. Without this flag, `.` matches any character except a newline.
-
 - `x`: Extended mode. It allows you to add whitespace and comments within your regex for better readability.
 
-For example, the pattern `/abc/im` would match the string "ABC" (because of the `i` flag) and would allow for matching at the start/end of each line in a multiline string (because of the `m` flag).
+For example, the pattern `/abc/i` would match the string "ABC" because of the `i` flag, which makes the matching case-insensitive. The extended mode flag `x`, if used, would allow for adding whitespace and comments within the regex for better readability.
 
 ## Library Update Trigger
 
@@ -136,20 +155,22 @@ Using the `on_library_update` directive, you can configure a trigger to refresh 
 ```yaml
 on_library_update: |
   token="Your X-Plex-Token Here"
-  plex_url="http://plex.box"
+  plex_url="http://plex.ip"
+  email="your-email@example.com"
 
-  # Get the list of library sections from Plex
-  sections_xml=$(curl -s "$plex_url/library/sections" -H "X-Plex-Token: $token")
-
-  # Extract section IDs using grep and awk
-  section_ids=$(echo "$sections_xml" | grep -o 'key="[0-9]*"' | awk -F'"' '{print $2}')
-
-  # Loop through each section ID and refresh the section
-  for id in $section_ids; do
-      curl -s -X POST "$plex_url/library/sections/$id/refresh" -H "X-Plex-Token: $token"
+  # Log the updated directories and send refresh request
+  for arg in "$@"
+  do
+      echo "Detected update on: $arg"
+      # URL encode the directory path
+      encoded_arg=$(python -c "import urllib.parse; print(urllib.parse.quote_plus('$arg'))")
+      curl -s -X GET "$plex_url/library/sections/all/refresh?path=$encoded_arg" -H "X-Plex-Token: $token"
   done
 
-  echo "All sections refreshed."
+  echo "All updated sections refreshed."
+
+  # Send an email notification
+  echo "Plex library has been updated with these content: $@" | mail -s "Zurg: Library Update" $email
 ```
 
 Ensure you replace the placeholders (`Your X-Plex-Token Here` and `http://plex.box`) with the appropriate values for your setup.

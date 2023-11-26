@@ -175,6 +175,10 @@ A new release should be available in the next 10 mins
 > - if same filename and size, then it deduplicates the files inside a folder (shows you the latest file)
 > - directory mapping issue fixed, thanks @Deep-value !
 
+I tried making an improvement on the responsiveness of the playback. If this is something you're interested on testing, pull the latest image :slight_smile:
+
+This helps even if you're using filebot
+
 New release :warning:  Pull the latest image, it now supports hooks to library updates! (bash scripts)
 
 Add this on your config.yml if you want your Plex libraries to always be updated :slight_smile:

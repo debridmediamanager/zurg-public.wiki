@@ -1,6 +1,6 @@
-# Zurg Configuration Documentation
+# zurg Configuration Documentation
 
-Welcome to the Zurg Configuration guide. This document will help you set up and understand the `config.yaml` file for configuring your media library directory structure.
+Welcome to the zurg Configuration guide. This document will help you set up and understand the `config.yaml` file for configuring your media library directory structure.
 
 ## Table of Contents
 
@@ -10,7 +10,7 @@ Welcome to the Zurg Configuration guide. This document will help you set up and 
 4. [Regex](#regex)
 5. [Library Update Trigger](#library-update-trigger)
 
-Here's a sample version of a Zurg configuration:
+Here's a sample version of a zurg configuration:
 
 ```yaml
 zurg: v1
@@ -37,6 +37,8 @@ preferred_hosts:
   - 64.download.real-debrid.cloud
   - 65.download.real-debrid.cloud
   - 66.download.real-debrid.cloud
+serve_from_rclone: false
+force_ipv6: false
 ```
 
 In this configuration:
@@ -44,15 +46,17 @@ In this configuration:
 - `zurg`: This represents the configuration version. For this example, it's set to `v1`.
 - `token`: This is where you place your Real-Debrid API token. Replace `YOUR_RD_API_TOKEN` with your actual token.
 - `host`: This is the host to bind to, the default is `[::]`, which represents all available interfaces.
-- `port`: This is the port number that Zurg will listen on. The default is `9999`.
-- `concurrent_workers`: This sets the number of concurrent workers that Zurg will utilize. In this example, it's set to `100`.
+- `port`: This is the port number that zurg will listen on. The default is `9999`.
+- `concurrent_workers`: This sets the number of concurrent workers that zurg will utilize. In this example, it's set to `100`.
 - `check_for_changes_every_secs`: This is the time interval in seconds for checking for changes. The default is `15` seconds.
-- `enable_repair`: If set to `true`, Zurg will attempt to repair your torrents. It's important that only one instance of Zurg has this enabled.
+- `enable_repair`: If set to `true`, zurg will attempt to repair your torrents. It's important that only one instance of zurg has this enabled.
 - `retain_folder_name_extension`: If `true`, torrent folder names will contain file extension suffixes when they contain a single file. This is useful for those using a third-party symlinking tool like `rdt-client` as it requires the integrity of the filename. The default is `false`.
 - `retain_rd_torrent_name`: If set to `true`, the original name of the torrent file from Real-Debrid will be retained. This is useful if you want to preserve the original file names for any reason. The default is `false`.
 - `on_library_update`: This is a script that runs when a library update is detected. In this example, the script simply logs the directories that have been updated.
 - `network_buffer_size`: This sets the network buffer size. You can experiment with this value to see if it affects performance when streaming files. Common values are `16384` for 16KB and `32768` for 32KB (which is the default).
 - `preferred_hosts`: This is a list of preferred hosts for downloading files. It should be left empty unless you know what you're doing. Incorrect usage can lead to slower downloads or even failures.
+- `serve_from_rclone`: If set to `true`, zurg will send the URL for rclone to download, and rclone will handle the file download and transmission. This means that zurg doesn't directly download the file and serve the bytes to rclone. The default is `false`.
+- `force_ipv6`: If set to `true`, zurg will only connect to the IPv6 addresses of Real-Debrid hosts. This can be useful if you're experiencing issues with IPv4 connectivity. However, it's important to note that not all networks fully support IPv6 yet, so this option should only be used if you're sure your network supports it. The default is `false`.
 
 **Warning**: The `preferred_hosts` option is an advanced setting and should only be used if you are sure about what you're doing. Incorrect usage can lead to slower downloads or even failures. If you're not sure, it's recommended to leave this option empty. In this example, a list of preferred hosts is provided, but it's generally recommended to leave this empty unless you have a specific reason for preferring certain hosts.
 
@@ -138,7 +142,7 @@ It's essential to test your filters thoroughly to ensure they behave as intended
 
 ## Regex
 
-In Zurg, you can use regular expressions (often referred to as "regex") to define patterns for filtering. A regex pattern is wrapped between slashes `/`. For example, `/season[\s\.]?\d/i` is a regex pattern. The main part of this pattern is `season[\s\.]?\d`, which matches strings like "season 1", "season.2", or "season 3". The trailing `i` after the last slash is a flag that makes the pattern case-insensitive. This means "SEASON 1", "SeAsOn 2", and "season 3" would all match this pattern.
+In zurg, you can use regular expressions (often referred to as "regex") to define patterns for filtering. A regex pattern is wrapped between slashes `/`. For example, `/season[\s\.]?\d/i` is a regex pattern. The main part of this pattern is `season[\s\.]?\d`, which matches strings like "season 1", "season.2", or "season 3". The trailing `i` after the last slash is a flag that makes the pattern case-insensitive. This means "SEASON 1", "SeAsOn 2", and "season 3" would all match this pattern.
 
 You can append flags after the pattern to change how the pattern behaves:
 
@@ -170,7 +174,7 @@ on_library_update: |
   echo "All updated sections refreshed."
 
   # Send an email notification
-  echo "Plex library has been updated with these content: $@" | mail -s "Zurg: Library Update" $email
+  echo "Plex library has been updated with these content: $@" | mail -s "zurg: Library Update" $email
 ```
 
 Ensure you replace the placeholders (`Your X-Plex-Token Here` and `http://plex.box`) with the appropriate values for your setup.

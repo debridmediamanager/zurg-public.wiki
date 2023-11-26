@@ -1,17 +1,17 @@
-## Repair Functionality in Zurg's Torrent Management
+## Repair Functionality in zurg's Torrent Management
 
-The repair functionality in Zurg's torrent management tool is designed to ensure that all selected files within a torrent are available. If they aren't, the system will attempt to repair the torrent, ensuring that users can access all the files they expect. Here's a breakdown of the logic:
+The repair functionality in zurg's torrent management tool ensures the availability of all selected files within a torrent. If any files are unavailable, the system attempts to repair the torrent, ensuring that users can access all the files they expect. The following is a breakdown of the logic:
 
 ### Repair Triggers:
 
-1. **Unrestricting a Link Failure:** If the system fails to unrestrict a link, Zurg will mark the file as unavailable and attempt to repair the torrent.
+1. **Unrestricting a Link Failure:** If the system fails to unrestrict a link, zurg marks the file as unavailable and attempts to repair the torrent.
 
-2. **After All Other Operations:** After fetching all torrents and required info, Zurg checks every torrent to see if it needs repair. Torrents marked for repair are addressed, and torrents with 100% progress but no links are deleted.
-
-3. **File Link Mismatch:** If the number of selected files is greater than the number of links, and the torrent progress is 100%, the system will either:
-   - Organize the files if the torrent is "chaotic". Chaotic means the lone link isn't even selected to be downloaded. Possible reasons: it's a rar archive.
+2. **File Link Mismatch:** If the number of selected files is greater than the number of links, and the torrent progress is 100%, the system will either:
+   - Organize the files if the torrent is "chaotic". A chaotic torrent is one where the lone link isn't even selected to be downloaded. This could be due to reasons such as the file being a rar archive. If it's chaotic, it is ignored.
    - Mark the torrent for repair if more than one streamable file is available.
-   - Ignore the torrent if only one streamable link is expired.
+   - Ignore the torrent if only one streamable link is available. This can no longer be repaired.
+
+3. **After All Other Operations:** After fetching all torrents and the required information, zurg checks every torrent to see if it needs repair. Torrents marked for repair are addressed, and torrents with 100% progress but no links are deleted.
 
 ### Repair Process:
 

@@ -1,3 +1,11 @@
+# 26.11.2023
+
+Just released `v0.9.1-hotfix.1` (also `latest`)  because I saw that Plex won't play error videos because the error video file size and original content file size is different and then it gets "stuck" for about a minute trying to read the faulty file (also rclone showing unexpected EOF errors because of the file size mismatch). It should no longer happen and Plex can scan expired files faster.
+
+Also fixed repairs not triggering on unrestrictable links when I reworked the code there to fix the issue where zurg gets stuck when there are more expired torrents than concurrent_workers. It should now trigger properly.
+
+***
+
 # 25.11.2023
 
 **v0.9.1** released! `docker pull ghcr.io/debridmediamanager/zurg-testing:latest` or `:v0.9.1`

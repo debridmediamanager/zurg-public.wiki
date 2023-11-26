@@ -197,6 +197,29 @@ on_library_update: |
 
 ***
 
+# 26.10.2023
+
+please pull the latest release that will be available in 10 minutes
+
+```
+docker image inspect ghcr.io/debridmediamanager/zurg-testing:latest | grep revision
+```
+
+should be `0fd2fa691e1c32aec9f7762274fc9941e9313925`
+
+auto repair is done :slight_smile:
+
+***
+
+# 25.10.2023
+
+https://github.com/debridmediamanager/zurg-testing new release available in a few mins
+
+* directory mapping fix (hopefully no more weird issues!)
+* new config doc https://github.com/debridmediamanager/zurg-testing/blob/main/config.md (optional) you might want to update your `config.yml`  based on what you see here in this doc
+
+***
+
 # 24.10.2023
 
 please test the latest release. unfortuntely i haven't created a proper docker release pipeline so every release uses the latest tag for now
@@ -204,6 +227,22 @@ please test the latest release. unfortuntely i haven't created a proper docker r
 another change again for rclone.conf https://github.com/debridmediamanager/zurg-testing/blob/main/rclone.conf `no_slash = false`
 
 the new release includes repair functionality, tested on a few use cases
+
+***
+
+# 23.10.2023
+
+ok i think i have fixed the issues on the http mount mainly
+
+* file metadata - file type and file sizes are now properly set (you need to update rclone config again and set `no_head` to `false`
+* when updating the torrent list, all directories goes empty and then back to normal again (or sometimes the directory mapping just fails)
+
+The docker image is building now and will be available in a few minutes
+
+change from zurg-1000 to zurg-testing
+
+it's built now, `docker pull ghcr.io/debridmediamanager/zurg-testing:main`
+https://github.com/debridmediamanager/zurg-testing/blob/main/README.md
 
 ***
 

@@ -2,7 +2,7 @@
 
 The repair functionality in zurg's torrent management tool ensures the availability of all selected files within a torrent. If any files are unavailable, the system attempts to repair the torrent, ensuring that users can access all the files they expect. The following is a breakdown of the logic:
 
-### Repair Triggers:
+### Repair Triggers
 
 1. **Unrestricting a Link Failure:** If the system fails to unrestrict a link, zurg marks the file as unavailable and attempts to repair the torrent.
 
@@ -13,7 +13,7 @@ The repair functionality in zurg's torrent management tool ensures the availabil
 
 3. **After All Other Operations:** After fetching all torrents and the required information, zurg checks every torrent to see if it needs repair. Torrents marked for repair are addressed, and torrents with 100% progress but no links are deleted.
 
-### Repair Process:
+### Repair Process
 
 1. **Preliminary Checks:**
    - If the torrent is already being repaired (in progress downloads), the function will skip the current repair attempt.

@@ -4,6 +4,8 @@ Just released `v0.9.1-hotfix.1` (also `latest`)  because I saw that Plex won't p
 
 Also fixed repairs not triggering on unrestrictable links when I reworked the code there to fix the issue where zurg gets stuck when there are more expired torrents than concurrent_workers. It should now trigger properly.
 
+No changes in configs necessary, just upgrade the image
+
 ***
 
 # 25.11.2023

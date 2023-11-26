@@ -155,6 +155,39 @@ docker pull ghcr.io/debridmediamanager/zurg-testing:v0-defuse
 
 ***
 
+# 06.11.2023
+
+Hi all, i've recovered and am back working on the project again :slight_smile:
+
+Some updates before the weekend: i haven't reached the point of working on the renames and deletes yet, but the mounting works, and can see the directories and files. it is again magnitudes faster because no translation of data is happening between protocols as we don't need rclone as a middle layer anymore.
+
+I've also improved the way logging works and log level should be configurable now.
+
+There are also several race conditions reported by different users that I've resolved. Again the directory mapping for torrents should be more stable on the next release.
+
+(the http and webdav ports were untouched so you could still use that as a "stable" fallback)
+
+The problem I'm having now is the way bytes are read inside a file.
+If using http or webdav, large chunks are requested at a time. This is great because when the connection closes, zurg can immediately stop requesting the file from RD servers. No bytes wasted.
+If using a filesystem mount, the OS controls the read buffer and it seems to be just 1kb chunks? It's super inefficient so I'm currently working on my own implementation of a cache layer that divides the whole file into parts and parts are loaded as needed. This is the main blocker of an early release.
+
+Anw, hope everyone had a nice weekend!
+
+***
+
+# 01.11.2023
+
+:atom:  zurg progress update
+
+eta on the rename/delete function is by end of this week
+it will only support linux for now, and you will no longer have to use rclone
+
+i'm collecting non critical bugs that will also be included in the release
+
+zurg will also be released as a binary apart from the docker image
+
+***
+
 # 29.10.2023
 
 Update for today:exclamation:  I have fixed this issue on the latest release that's available to be pulled now

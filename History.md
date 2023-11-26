@@ -139,7 +139,7 @@ I can finally work back again on the fuse branch. Time to sleep!
 
 ***
 
-# 7.11.2023
+# 07.11.2023
 
 ^ I've created a hotfix for this, please reconfigure your docker-compose files and use this image instead
 

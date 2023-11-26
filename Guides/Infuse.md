@@ -6,4 +6,4 @@
 4. Run `docker compose up -d` to start the containers
 5. `echo "ls" | sftp -P 9998 localhost` You're done! If you do edits on your config.yml just do `docker compose restart zurg`.
 
-The SFTP server is exposed via port `9998`, and a webdav server is also exposed to your localhost via port `9997`. You can point [Infuse](https://firecore.com/infuse) or any webdav clients to it.
+The SFTP server is exposed via port `2222`, and a webdav server is also exposed to your localhost via port `9999`. You can point [Infuse](https://firecore.com/infuse) or any webdav clients to it.

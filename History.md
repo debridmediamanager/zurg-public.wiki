@@ -194,3 +194,45 @@ on_library_update: |
   done
   echo "Plex library refresh triggered!"
 ```
+
+***
+
+# 24.10.2023
+
+please test the latest release. unfortuntely i haven't created a proper docker release pipeline so every release uses the latest tag for now
+
+another change again for rclone.conf https://github.com/debridmediamanager/zurg-testing/blob/main/rclone.conf `no_slash = false`
+
+the new release includes repair functionality, tested on a few use cases
+
+***
+
+# 22.10.2023
+
+pushed a new release, i recommend everyone to pull that image and update your rclone configs
+
+if you are using a dockerized rclone, the new config should look like this
+
+```
+[zurg]
+type = http
+url = http://zurg:9999/http
+no_head = true
+no_slash = true
+```
+
+i have now heavily tested this with the rclone usecase
+
+benchmark based on https://github.com/debridmediamanager/zurg-testing/blob/main/experiment.md
+
+it's around 5-6x faster
+
+it seems davfs2 is crazy fast though based on @kakasanti 's tests :slight_smile: thank you!
+
+***
+
+# 21.10.2023
+
+@here https://github.com/debridmediamanager/zurg-1000
+
+I think i will remove the stupid limit, it was supposed to send the message that this is a beta/test version so people will provide feedback, but i think it will make the test comparisons look silly

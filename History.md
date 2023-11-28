@@ -26,7 +26,7 @@ retries_until_failed: 5 # api failures until considered failed
 
 these are the default values when you dont set them
 
-Anyone having issues on Real-debrid hosts (ends with .cloud) should pull the new `hotfix.2` update because the previous `hotfix.2` images had issue with Cloudflare connections.
+Anyone having issues on Real-debrid CDN hosts (ends with .cloud) should pull the new `hotfix.2` update because the previous `hotfix.2` images had issues with Cloudflare connections.
 
 ***
 

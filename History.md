@@ -1,3 +1,24 @@
+# 28.11.2023
+
+`v0.9.1-hotfix.2` **Reliability hotfix** also on `:latest`
+
+As usual `docker pull ghcr.io/debridmediamanager/zurg-testing:latest`
+
+- Added new configs (optional since there are sensible defaults set)
+
+```yaml
+# reliability configs
+unrestrict_workers: 10 # since unrestricting has a different rate limit, use a different worker pool. decrease this if you are getting 429s
+release_unrestrict_after_ms: 100 # wait time for every unrestrict worker to be released. increase this if you are getting 429s
+rate_limit_sleep_secs: 6 # wait time after getting a 429 from Real-Debrid API
+```
+
+- Fix `__all__` not loading properly, containers should not go unhealthy anymore
+- Fix memory leak issue and optimize general memory profile
+- Fix Plex scanner being stuck issue (run this to check your system for stuck scanners  `ps aux --sort=-time | grep "Plex Media Scanner"`)
+
+***
+
 # 26.11.2023
 
 Just released `v0.9.1-hotfix.1` (also `latest`)  because I saw that Plex won't play error videos because the error video file size and original content file size is different and then it gets "stuck" for about a minute trying to read the faulty file (also rclone showing unexpected EOF errors because of the file size mismatch). It should no longer happen and Plex can scan expired files faster.

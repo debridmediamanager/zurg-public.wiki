@@ -17,6 +17,17 @@ rate_limit_sleep_secs: 6 # wait time after getting a 429 from Real-Debrid API
 - Fix memory leak issue and optimize general memory profile
 - Fix Plex scanner being stuck issue (run this to check your system for stuck scanners  `ps aux --sort=-time | grep "Plex Media Scanner"`)
 
+if you pull the latest image (i just pushed a couple mins ago) i added these 2 configs to handle those unusual cases of realdebrid api acting up
+
+```yaml
+realdebrid_timeout_secs: 60 # api timeout
+retries_until_failed: 5 # api failures until considered failed
+```
+
+these are the default values when you dont set them
+
+Anyone having issues on Real-debrid hosts (ends with .cloud) should pull the new `hotfix.2` update because the previous `hotfix.2` images had issue with Cloudflare connections.
+
 ***
 
 # 26.11.2023

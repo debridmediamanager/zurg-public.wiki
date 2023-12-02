@@ -1,3 +1,77 @@
+# 02.12.2023
+
+This is it! `v0.9.2` is now available. It's a 2.7k line update which comes with **breaking changes** (read the instructions carefully in order to not lose your library). I just really wanted to move on from this memory leak issue so that we will have a peaceful binge watch for the holidays with the fam.
+
+Enjoy!! :snowman2: 
+
+Step 1: stop Plex server
+Step 2: stop zurg rclone mount
+Step 3: download the new version
+
+if you are using docker:
+
+```sh
+docker pull ghcr.io/debridmediamanager/zurg-testing:v0.9.2
+docker compose down
+```
+
+if you are using the binary:
+
+```sh
+wget https://github.com/debridmediamanager/zurg-testing/raw/main/releases/v0.9.2/zurg-v0.9.2-linux-amd64.zip
+# or just get them from the repo
+
+# and then remember to stop zurg!
+```
+
+Step 4: delete the contents of your zurg's `data/` directory
+Step 5: if you are using webdav, change webdav rclone config (`rclone.conf`) and point it to `http://localhost:9999/dav/`
+Step 6: start zurg
+Step 7: Go to http://localhost:9999/ to confirm if zurg is running
+Step 8: start rclone mount again
+Step 9: Check if the mount is working first `ls -1R /pathtoyourzurgmount`
+Step 10: If everything works, start Plex server again
+
+So as of `v0.9.2` ...
+
+Here are the only relevant configs for zurg, the rest have been removed:
+- host
+- port
+- concurrent_workers
+- check_for_changes_every_secs
+- enable_repair
+- on_library_update
+- retain_folder_name_extension
+- retain_rd_torrent_name
+- preferred_hosts
+- network_buffer_size
+- serve_from_rclone
+- force_ipv6
+- realdebrid_timeout_secs
+- retries_until_failed
+- use_download_cache
+
+Yes `use_download_cache` is now disabled by default
+
+Output logging has been remove from `on_library_update` hook
+Deleting torrents also trigger `on_library_update` hook
+
+Fixed the issue on deletes not working
+Also apparently the file deletes aren't retained properly across zurg restarts, it should be working now BUT you will see the file you have deleted previously unless that triggered the whole torrent being deleted (by deleting all the files inside)
+
+The router has been completely reworked to handle more concurrent requests, that's why I had to change the dav route
+
+Torrent manager is the god class in zurg and has been completely reworked
+
+You can now see the version if you run `zurg version`
+Or you can also pass the config file path now with flags, check `zurg -h`
+
+A lot of performance tweaks here and there...
+
+Please please please report issues here with all the details you can provide! https://github.com/debridmediamanager/zurg-testing/issues
+
+***
+
 # 28.11.2023
 
 `v0.9.1-hotfix.2` **Reliability hotfix** also on `:latest`

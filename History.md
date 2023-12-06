@@ -1,4 +1,4 @@
-# 03.12.2023
+# 06.12.2023
 
 `v0.9.2-hotfix.2` is now available
 

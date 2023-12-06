@@ -1,3 +1,26 @@
+# 03.12.2023
+
+`v0.9.2-hotfix.2` is now available
+
+- Fix the rar repair issue (if you have experienced torrents that are being auto-rar'ed by Real-Debrid no matter what files you select)
+- Added `auto_delete_rar_torrents` to auto-delete these auto-rar'ed torrents (since there's no method to fix them as of yet)
+- Added `/logs` endpoint and logs are also kept in files
+
+I've released `v0.9.2-hotfix.1`
+
+Docker image: `docker pull ghcr.io/debridmediamanager/zurg-testing:v0.9.2-hotfix.1`
+Binary download: https://github.com/debridmediamanager/zurg-testing/tree/main/releases/v0.9.2-hotfix.1
+
+- file listing update issue fixes
+- file delete issue fixes
+- added `size_gte` `size_gte` `any_file_inside_size_gte` and `any_file_inside_size_lte` filters
+- debug endpoint now contains loaded config
+- on library update hook shows the output again
+
+Just try it and lmk
+
+***
+
 # 02.12.2023
 
 This is it! `v0.9.2` is now available. It's a 2.7k line update which comes with **breaking changes** (read the instructions carefully in order to not lose your library). I just really wanted to move on from this memory leak issue so that we will have a peaceful binge watch for the holidays with the fam.

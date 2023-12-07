@@ -1,3 +1,11 @@
+# 07.12.2023
+
+Released `v0.9.2-hotfix.3` to fix the repair issues once and for all!
+
+Also added a way to specify log level with `LOG_LEVEL` env var e.g. `LOG_LEVEL=WARN` will only output warnings and errors, etc. It's `INFO` by default, set to `LOG_LEVEL=DEBUG` when debugging issues
+
+***
+
 # 06.12.2023
 
 `v0.9.2-hotfix.2` is now available

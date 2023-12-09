@@ -1,3 +1,9 @@
+# 09.12.2023
+
+rdt-client users: I have found a fix to handle `waiting_files_selection` better! It should work now in `v0.9.2-hotfix.4`
+
+***
+
 # 07.12.2023
 
 Released `v0.9.2-hotfix.3` to fix the repair issues once and for all!

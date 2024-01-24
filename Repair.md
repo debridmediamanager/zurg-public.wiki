@@ -43,5 +43,3 @@
 - **Status Check and Cleanup**: Continuously monitors the status of the torrent and performs necessary cleanup operations if repair attempts fail or if a torrent is deemed unfixable.
 - **File Link Assignment**: Assesses and reassigns links to the files within a torrent during the repair process, particularly focusing on size matching for accuracy.
 - **Unplayable and Unfixable Torrent Management**: Marks torrents as unplayable or unfixable based on specific criteria, such as being rar'ed by RealDebrid or having infringing files.
-
-This repair process within Zurg's `TorrentManager` is a comprehensive approach to ensuring the integrity and accessibility of torrents by dynamically addressing issues and maintaining the health of the torrent library.

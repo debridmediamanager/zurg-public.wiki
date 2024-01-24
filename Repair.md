@@ -2,7 +2,7 @@
 
 ### Context
 
-- **Configuration-Dependent Invocation**: The repair process is contingent upon a configuration setting (`EnableRepair`). If repair is enabled in the configuration, `RepairAll()` is invoked to initiate the repair process. If repair is disabled, the process is skipped.
+- **Configuration-Dependent Invocation**: The repair process is contingent upon a configuration setting (`enable_repair`). If repair is enabled in the configuration, `RepairAll()` is invoked by the periodic refresh job to initiate the repair process. If repair is disabled, the process is skipped.
 
 ### Repair Triggers
 

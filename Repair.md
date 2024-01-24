@@ -18,8 +18,8 @@
 2. **Identifying Torrents to Repair**:
    - The `repairAll()` function identifies torrents that need repair based on several checks:
      - **Uncached Torrents**: Torrents not cached are first identified.
-     - **Torrents with Broken Files**: Torrents with files that lack a valid HTTP link or are marked as 'unselect'.
-     - **Torrents with Expired Links**: Torrents containing unassigned links beyond a certain expiration duration are also flagged for repair.
+     - **Torrents with Broken Files**: Torrents with files that lack a valid HTTP link and are not marked as 'unselect' (deleted files).
+     - **Torrents with Unassigned Links**: Unassigned links are download URLs that couldn't be matched to any of the selected files within a torrent.
 
 3. **Repairing Individual Torrents**:
    - For each torrent identified for repair, `Repair(torrent *Torrent)` is invoked.

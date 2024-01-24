@@ -1,6 +1,4 @@
-With the addition of these new contexts from `internal/torrent/manager.go` and `internal/torrent/refresh.go`, the repair functionality in `TorrentManager` is further detailed. Let's integrate these contexts into the existing structure:
-
-## Repair Functionality in TorrentManager
+## Repair in zurg
 
 ### Context
 

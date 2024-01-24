@@ -34,7 +34,7 @@
 
 ### Other Details
 
-- **Repair Pool Management**: The `repairPool` is used to manage and execute repair tasks asynchronously.
+- **Repair Pool Management**: The `repairPool` (always has 1 worker) is used to manage and execute repair tasks asynchronously.
 - **Broken Files Handling**: The system identifies broken files and clears their links, indicating the need for repair.
 - **Torrent Redownload Strategy**:
   - **Method 1**: Attempts to redownload the entire torrent to repair files (`repair_method#1`). If successful, the process is terminated.

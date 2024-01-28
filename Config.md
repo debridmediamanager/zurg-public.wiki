@@ -15,95 +15,66 @@ Here's a sample version of a zurg configuration:
 ```yaml
 # Zurg configuration version
 zurg: v1
+
+# Provide your Real-Debrid API token
 token: YOUR_RD_API_TOKEN # https://real-debrid.com/apitoken
 
-# do not change this if you are running it inside a docker container
+# Host and port settings
 host: "[::]"
 port: 9999
 
-# you can protect your zurg server with username+password auth
-# username: yowmamasita
-# password: 1234
+# Authentication (if required)
+# username:
+# password:
 
-# You can proxy all zurg requests like this:
-# proxy: "http://[username:password@]host:port"
-# proxy: "https://[username:password@]host:port"
-# proxy: "socks5://[username:password@]host:port"
+# Proxy settings (if needed)
+# proxy:
 
-# How many requests in parallel should we send to Real-Debrid API?
-concurrent_workers: 20
+# concurrent_workers: 32
 
-# How often should we check Real-Debrid API for file changes?
-check_for_changes_every_secs: 15
+# Checking for changes in Real-Debrid API more frequently (every 60 seconds)
+# check_for_changes_every_secs: 60
 
-# if true, saved rename info (if it exists) will be ignored
-ignore_renames: false
-
-# if true, it will strictly follow Real-Debrid API filename property
-# setting to true should make zurg more compatible with rdt-client
+# File handling and renaming settings
 retain_rd_torrent_name: false
-
-# note: this is for cosmetic purposes only
-# if true, zurg won't drop file extensions from directories
 retain_folder_name_extension: false
+expose_full_path: true
 
-# if true, zurg will delete Real-Debrid rar'ed torrents
-# they are always compressed in a rar archive no matter what files you select
-auto_delete_rar_torrents: false
-
-# if true, during zurg initialization, it will fetch all downloads to unrestrict links faster
-# it will also mount your download links in a special directory
-use_download_cache: true
-
-# BEWARE! THERE CAN ONLY BE 1 INSTANCE OF ZURG THAT SHOULD REPAIR YOUR TORRENTS
+# Torrent management settings
 enable_repair: true
+auto_delete_rar_torrents: true
 
-# this is useful for ensuring Plex adds your new content immediately
-# uncomment the next line for triggering a partial scan
-# on_library_update: sh plex_update.sh "$@"
-on_library_update: |
-  for arg in "$@"
-  do
-      echo "detected update on: $arg"
-  done
-
-# buffer size when zurg is streaming files
-network_buffer_size: 1048576 # 1 MiB
-
-# true = send link to rclone and rclone will stream the file
-# false = zurg will stream the file
+# Streaming and download link verification settings
 serve_from_rclone: false
+verify_download_link: false
 
-# true = zurg will check if the link is really working
-# only relevant if serve_from_rclone is set to true
-# as it already does this all the time if serve_from_rclone is false
-verify_download_link: true
-
-# force connect to real-debrid ipv6 addresses
-# useful if you are blocked
+# Network and API settings
 force_ipv6: false
 
-# sleep time after getting a 429 from Real-Debrid API
-rate_limit_sleep_secs: 6
+# Library update script configuration
+on_library_update: sh plex_update.sh "$@"
 
-# time to wait before timing out
-realdebrid_timeout_secs: 60
+# Directories configuration with specific filters for anime, shows, and movies
+directories:
+  anime:
+    group_order: 10
+    group: media
+    filters:
+      - regex: /\b[a-fA-F0-9]{8}\b/
+      - any_file_inside_regex: /\b[a-fA-F0-9]{8}\b/
 
-# api response failures until considered failed
-retries_until_failed: 5
+  shows:
+    group_order: 20
+    group: media
+    filters:
+      - has_episodes: true
 
-# use the fastest hosts from your location
-# Run ./zurg network-test
-# preferred_hosts:
-#   - 20.download.real-debrid.com
-#   - 21.download.real-debrid.com
-#   - 22.download.real-debrid.com
-#   - 23.download.real-debrid.com
-#   - 30.download.real-debrid.com
-#   - 31.download.real-debrid.com
-#   - 32.download.real-debrid.com
-#   - 34.download.real-debrid.com
-#   - 40.download.real-debrid.com
+  movies:
+    group_order: 30
+    group: media
+    only_show_the_biggest_file: true
+    filters:
+      - regex: /.*/
 ```
 
 In this configuration:
@@ -118,8 +89,9 @@ In this configuration:
 - `check_for_changes_every_secs`: This is the time interval in seconds for checking for changes. The default is `15` seconds.
 - `retain_rd_torrent_name`: If set to `true`, the original name of the torrent file from Real-Debrid will be retained. This is useful if you want to preserve the original file names for any reason. The default is `false`.
 - `retain_folder_name_extension`: If `true`, torrent folder names will contain file extension suffixes when they contain a single file. This is useful for those using a third-party symlinking tool like `rdt-client` as it requires the integrity of the filename. The default is `false`.
+- `expose_full_path`: If `true`, the files inside torrents will include the subfolders in the path part of the filename. This improves accuracy of media scanners on identifying content.
 - `auto_delete_rar_torrents`: When zurg encounters a torrent that is archived by Real-Debrid in a RAR file, this option will decide to delete the torrent or not (since rar'ed torrents are unplayable anyway)
-- `use_download_cache`: All your links in [this page](https://real-debrid.com/downloads) will be stored in memory.
+- `enable_download_mount`: All your links in [this page](https://real-debrid.com/downloads) will be stored in memory and mounted to a directory `__downloads__`
 - `enable_repair`: If set to `true`, zurg will attempt to repair your torrents. It's important that only one instance of zurg has this enabled.
 - `on_library_update`: This is a script that runs when a library update is detected. In this example, the script simply logs the directories that have been updated.
 - `network_buffer_size`: This sets the network buffer size. You can experiment with this value to see if it affects performance when streaming files. Common values are `16384` for 16KB and `32768` for 32KB (which is the default).
@@ -127,12 +99,9 @@ In this configuration:
 - `verify_download_link`: This is only relevant if  `serve_from_rclone` is set to true. It will check if a given download link works before passing it to rclone.
 - `force_ipv6`: If set to `true`, zurg will only connect to the IPv6 addresses of Real-Debrid hosts. This can be useful if you're experiencing issues with IPv4 connectivity. However, it's important to note that not all networks fully support IPv6 yet, so this option should only be used if you're sure your network supports it. The default is `false`.
 - `rate_limit_sleep_secs`: The amount of time zurg will stop sending requests to Real-Debrid API when it encounters a HTTP 429 response.
-- `realdebrid_timeout_secs`: The amount of time zurg will wait for Real-Debrid API to return a response.
+- `api_timeout_secs`: The amount of time zurg will wait for Real-Debrid API to return a response.
+- `download_timeout_secs`: The amount of time zurg will wait for Real-Debrid file download to return a response.
 - `retries_until_failed`: The maximum number of retries zurg will do before considering it a failure.
-- `preferred_hosts`: This is a list of preferred hosts for downloading files. It should be left empty unless you know what you're doing. Incorrect usage can lead to slower downloads or even failures.
-
-
-**Warning**: The `preferred_hosts` option is an advanced setting and should only be used if you are sure about what you're doing. Incorrect usage can lead to slower downloads or even failures. If you're not sure, it's recommended to leave this option empty. In this example, a list of preferred hosts is provided, but it's generally recommended to leave this empty unless you have a specific reason for preferring certain hosts.
 
 ## Directory Definitions and Filters
 

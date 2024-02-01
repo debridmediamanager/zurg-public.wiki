@@ -1,3 +1,71 @@
+# 31.01.2024
+
+well here we go again `v0.9.3-hotfix.6` but this time I'm pretty sure I've squashed the fucking refresh bug. it was an edge case with repairs and the race condition it introduces. i've added semaphore locks here and there and that caused some lockups on a condition you only get with repaired torrents.
+
+i'm gonna focus on dmm for now... i'm really sick of looking at people's zurg logs...
+
+### What's fixed
+
+- refresh!
+
+### What's removed
+
+- none
+
+### What's new
+
+- `downloads_every_mins` to configure how often downloads mount should be refreshed (default is 60 mins) this is only relevant if you've set `enable_download_mount` to true
+
+# 30.01.2024
+
+`v0.9.3-hotfix.4` I was hoping we won't reach this high hotfix# but here we are
+
+### What's fixed
+
+- hopefully refresh as i rework repairs again
+
+### What's removed
+
+- `expose_full_path` because it was causing ID issues
+
+### What's new
+
+- none
+
+***
+
+Re `v0.9.5-hotfix.5` Hey, just to explain the differences:
+
+Hotfix4 isolated worker pool for refresh and getting info and repairs
+
+Hotfix5 unifies all worker pools into 1
+
+Thats the only thing i can think that is affecting users not getting new content
+
+# 28.01.2024
+
+After 18 hrs of zurg work, a couple of DMM downtimes in between, 1,5k line changes, we got ourselves `v0.9.3-hotfix.3`! i'm not ignoring your messages people, just wanted to send this out before the weekend is over. i'll attend to your messages tomorrow
+
+### What's fixed
+
+- repairs, ofc, the main reason why we got this hotfix
+- plex scanner being stuck! i had them but i no longer experience them so report if you still do
+- speed ? try just setting up a new library and benchmark. i had mine scan 100 movies in under 10 mins
+
+### What's removed
+
+- `preferred_hosts` in the config: causing more issues than it should
+- `use_download_cache` in the config: also causing issues
+- `realdebrid_timeout_secs` in the config: replaced, see below
+
+### What's new
+
+- added easy way to share your logs (when reporting issues on Github)
+- `api_timeout_secs` in the config: API requests timeout, changed default from 60s to 4s (increase this if you're having API timeout issues)
+- `download_timeout_secs` in the config: download requests timeout, default is set to 2s
+- `repair_every_mins` in the config: repair is now triggered on demand by broken torrents or by schedule as set here. Default is 60 mins.
+- `expose_full_path` in the config: this helps plex or jellyfin or infuse identify content better. Might break *Arrs if enabled.
+
 # 24.01.2024
 
 zurg `v0.9.3-hotfix.2` release:

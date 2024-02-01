@@ -18,6 +18,16 @@ i'm gonna focus on dmm for now... i'm really sick of looking at people's zurg lo
 
 # 30.01.2024
 
+Re `v0.9.5-hotfix.5` Hey, just to explain the differences:
+
+Hotfix4 isolated worker pool for refresh and getting info and repairs
+
+Hotfix5 unifies all worker pools into 1
+
+Thats the only thing i can think that is affecting users not getting new content
+
+***
+
 `v0.9.3-hotfix.4` I was hoping we won't reach this high hotfix# but here we are
 
 ### What's fixed
@@ -31,16 +41,6 @@ i'm gonna focus on dmm for now... i'm really sick of looking at people's zurg lo
 ### What's new
 
 - none
-
-***
-
-Re `v0.9.5-hotfix.5` Hey, just to explain the differences:
-
-Hotfix4 isolated worker pool for refresh and getting info and repairs
-
-Hotfix5 unifies all worker pools into 1
-
-Thats the only thing i can think that is affecting users not getting new content
 
 # 28.01.2024
 

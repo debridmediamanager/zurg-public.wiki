@@ -1,3 +1,50 @@
+# 07.02.2024
+
+Covered the last batch of reports on edge cases in the latest release `v0.9.3-hotfix.9`
+
+### What's fixed
+* space in titles causes plex_update script to not process it correctly, this is now fixed
+* repair replaces in progress repairs of the same torrent as well
+* fixed log spamming when your account is expiring
+
+### What's removed
+* redundant logs
+
+### What's new
+* nothing
+
+# 05.02.2024
+
+Couple of misses on the last hotfix so I need to release `v0.9.3-hotfix.8`
+
+Reminder again: FYI I will be deleting the `releases` folder containing the previous version binaries on **Feb 22, 2024**. This actually costs me about $10/mo that's why I switched to releases.
+
+### What's fixed
+* API timeout default set back to 60s but unrestricts will now follow donwload timeout which is by default 10s
+* healthcheck should work properly again, no more unhealthy containers
+* as usual, repairs causing duplicates
+
+### What's removed
+* nothing
+
+### What's new
+* `addl_playable_extensions` in the config: if you are having issues with certain files being moved to `__unplayable__` directory, then add the extension here if it's not supposed to
+
+# 01.02.2024
+
+Last release before I work on renames again: `v0.9.3-hotfix.7`
+
+FYI I will be deleting the `releases` folder containing the previous version binaries on **Feb 22, 2024**. This actually costs me about $10/mo that's why I switched to releases.
+
+### What's fixed
+* long startup times
+
+### What's removed
+* nothing
+
+### What's new
+* nothing
+
 # 31.01.2024
 
 well here we go again `v0.9.3-hotfix.6` but this time I'm pretty sure I've squashed the fucking refresh bug. it was an edge case with repairs and the race condition it introduces. i've added semaphore locks here and there and that caused some lockups on a condition you only get with repaired torrents.

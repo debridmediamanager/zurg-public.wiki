@@ -4,7 +4,7 @@ Covered the last batch of reports on edge cases in the latest release `v0.9.3-ho
 
 ### What's fixed
 * space in titles causes plex_update script to not process it correctly, this is now fixed
-* repair replaces in progress repairs of the same torrent as well
+* repair replaces 'in progress' repairs of the same torrent as well
 * fixed log spamming when your account is expiring
 
 ### What's removed

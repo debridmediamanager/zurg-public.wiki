@@ -2,15 +2,13 @@
 
 I've not fully healthy yet but wanted to share a more stable setup I've been running for a few days now: `v0.9.3-hotfix.10`
 
-[https://github.com/debridmediamanager/zurg-testing/releases/tag/v0.9.3-hotfix.10](https://github.com/debridmediamanager/zurg-testing/releases/tag/v0.9.3-hotfix.10)
-
-# What's fixed
+### What's fixed
 
 * the refresh logic has been reduced to fetch 100 items at a time instead of 1000 in order for it to work more reliably. The refresh failing at least once causes it to no longer work, causing it to not detect changes
 * api retries now work properly. Previously it wasn't working and unrestricting links are detected as failing (and needing repair) even though it was a just network issue because the retry logic is closing the request body prematurely. No more unnecessary repairs.
 * unplayable reason: it will now be explicitly stated in the logs why an item is marked as unplayable
 
-# What's new
+### What's new
 
 * `libxml2-utils` added to the docker image so that it works out of the box with the plex\_update.sh script
 * additional regex patterns to more accurately identify TV show episodes for filtering

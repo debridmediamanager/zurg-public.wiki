@@ -1,4 +1,169 @@
-be assigned to this directory.
+# zurg Configuration Documentation
+
+Welcome to the zurg Configuration guide. This document will help you set up and understand the `config.yaml` file for configuring your media library directory structure.
+
+## Table of Contents
+
+1. [Basic Configuration](#basic-configuration)
+2. [Directory Definitions and Filters](#directory-definitions-and-filters)
+3. [Advanced Filtering](#advanced-filtering)
+4. [Regex](#regex)
+5. [Library Update Trigger](#library-update-trigger)
+
+Here's a sample version of a zurg configuration:
+
+```yaml
+# Zurg configuration version
+zurg: v1
+
+# Provide your Real-Debrid API token
+token: YOUR_RD_API_TOKEN # https://real-debrid.com/apitoken
+
+# Host and port settings
+host: "[::]"
+port: 9999
+
+# Authentication (if required)
+# username:
+# password:
+
+# Proxy settings (if needed)
+# proxy:
+
+# concurrent_workers: 32
+
+# Checking for changes in Real-Debrid API more frequently (every 60 seconds)
+# check_for_changes_every_secs: 60
+
+# File handling and renaming settings
+retain_rd_torrent_name: false
+retain_folder_name_extension: false
+expose_full_path: true
+
+# Torrent management settings
+enable_repair: true
+auto_delete_rar_torrents: true
+
+# Streaming and download link verification settings
+serve_from_rclone: false
+verify_download_link: false
+
+# Network and API settings
+force_ipv6: false
+
+# Library update script configuration
+on_library_update: sh plex_update.sh "$@"
+
+# Directories configuration with specific filters for anime, shows, and movies
+directories:
+  anime:
+    group_order: 10
+    group: media
+    filters:
+      - regex: /\b[a-fA-F0-9]{8}\b/
+      - any_file_inside_regex: /\b[a-fA-F0-9]{8}\b/
+
+  shows:
+    group_order: 20
+    group: media
+    filters:
+      - has_episodes: true
+
+  movies:
+    group_order: 30
+    group: media
+    only_show_the_biggest_file: true
+    filters:
+      - regex: /.*/
+```
+
+In this configuration:
+
+- `zurg`: This represents the configuration version. For this example, it's set to `v1`.
+- `token`: This is where you place your Real-Debrid API token. Replace `YOUR_RD_API_TOKEN` with your actual token.
+- `host`: This is the host to bind to, the default is `[::]`, which represents all available interfaces.
+- `port`: This is the port number that zurg will listen on. The default is `9999`.
+- `username` and `password`: You can protect your zurg endpoints by setting a username+password credential.
+- `proxy`: If you want all zurg traffic to go through a network proxy.
+- `concurrent_workers`: This sets the number of concurrent workers that zurg will utilize. In this example, it's set to `32`.
+- `check_for_changes_every_secs`: This is the time interval in seconds for checking for changes. The default is `60` seconds.
+- `retain_rd_torrent_name`: If set to `true`, the original name of the torrent file from Real-Debrid will be retained. This is useful if you want to preserve the original file names for any reason. The default is `false`.
+- `retain_folder_name_extension`: If `true`, torrent folder names will contain file extension suffixes when they contain a single file. This is useful for those using a third-party symlinking tool like `rdt-client` as it requires the integrity of the filename. The default is `false`.
+- `expose_full_path`: If `true`, the files inside torrents will include the subfolders in the path part of the filename. This improves accuracy of media scanners on identifying content.
+- `auto_delete_rar_torrents`: When zurg encounters a torrent that is archived by Real-Debrid in a RAR file, this option will decide to delete the torrent or not (since rar'ed torrents are unplayable anyway).
+- `enable_repair`: If set to `true`, zurg will attempt to repair your torrents. It's important that only one instance of zurg has this enabled.
+- `on_library_update`: This is a script that runs when a library update is detected. In this example, the script simply logs the directories that have been updated.
+- `serve_from_rclone`: If set to `true`, zurg will send the URL for rclone to download, and rclone will handle the file download and transmission. This means that zurg doesn't directly download the file and serve the bytes to rclone. The default is `false`.
+- `verify_download_link`: This is only relevant if `serve_from_rclone` is set to true. It will check if a given download link works before passing it to rclone.
+- `force_ipv6`: If set to `true`, zurg will only connect to the IPv6 addresses of Real-Debrid hosts. This can be useful if you're experiencing issues with IPv4 connectivity. However, it's important to note that not all networks fully support IPv6 yet, so this option should only be used if you're sure your network supports it. The default is `false`.
+- `rate_limit_sleep_secs`: The amount of time zurg will stop sending requests to Real-Debrid API when it encounters an HTTP 429 response.
+- `api_timeout_secs`: The amount of time zurg will wait for Real-Debrid API to return a response.
+- `download_timeout_secs`: The amount of time zurg will wait for Real-Debrid file download to return a response.
+- `retries_until_failed`: The maximum number of retries zurg will do before considering it a failure.
+
+## Directory Definitions and Filters
+
+Define directories and their filtering rules under the `directories` key.
+
+Each directory can have:
+
+- `group`: Directories in the same group might have duplicates of the same torrent. It's a way to categorize your directories.
+- `group_order`: Determines the order within the group. Directories with lower numbers get priority.
+- `filters`: List of filtering conditions.
+- `only_show_the_biggest_file`: This sets the directory to only show 1 file, the largest file based on file size.
+- `only_show_files_with_size_lte`: This filters the files inside the directory and only shows files with size less than or equal to value.
+- `only_show_files_with_size_gte`: This filters the files inside the directory and only shows files with size greater than or equal to value.
+
+For example, for TV shows:
+
+```yaml
+# List of directory definitions and their filtering rules
+directories:
+  # Configuration for anime shows
+  anime:
+    group: media # directories on different groups have duplicates of the same torrent
+    group_order: 10 # group order = priority, it defines who eats first on a group
+    filters:
+      - and: # you can use nested 'and' & 'or' conditions
+        - has_episodes: true # intelligent detection of episode files inside a torrent
+        - any_file_inside_regex: /^\[/ # usually anime starts with [ e.g. [SubsPlease]
+        - any_file_inside_not_regex: /s\d\de\d\d/i # and usually anime doesn't use SxxExx
+
+  shows:
+    group: media
+    group_order: 20
+    filters:
+      - has_episodes: true  # intelligent detection of episode files inside a torrent
+
+  movies:
+    group: media  # because anime, shows and movies are in the same group,
+    group_order: 30 # and anime and shows has a lower group_order number than movies, all torrents that doesn't fall into the previous 2 will fall into movies
+    only_show_the_biggest_file: true # let's not show the other files besides the movie itself
+    filters:
+      - regex: /.*/ # you cannot leave a directory without filters because it will not have any torrents in it
+```
+
+### Filter Types
+
+You can use the following filters:
+
+- `id`: Matches the unique identifier of a torrent.
+- `regex`: Regular expression matching.
+- `not_regex`: Regular expression that should not match.
+- `contains`: Checks if the string contains the specified substring.
+- `contains_strict`: Same as `contains`, but case-sensitive.
+- `not_contains`: Opposite of `contains`.
+- `not_contains_strict`: Opposite of `contains_strict`.
+- `any_file_inside_regex`: Matches file names inside the torrent using regex.
+- `any_file_inside_not_regex`: Matches file names inside the torrent that should not match the regex.
+- `any_file_inside_contains`: Checks if any file inside the torrent contains the specified substring.
+- `any_file_inside_contains_strict`: Same as above, but case-sensitive.
+- `any_file_inside_not_contains`: Checks if any file inside the torrent does not contain the specified substring.
+- `any_file_inside_not_contains_strict`: Same as above, but case-sensitive.
+- `has_episodes`: If true, matches torrents that contain a sequence of episodes.
+- `size_gte`: Accepts a number in bytes (e.g. `1073741824` for `1GB`) and all torrents greater than or equal to this value will be assigned to this directory.
+- `size_lte`: Accepts a number in bytes (e.g. `1073741824` for `1GB`) and all torrents less than or equal to this value will be assigned to this directory.
+- `any_file_inside_size_gte`: Accepts a number in bytes (e.g. `1073741824` for `1GB`) and all torrents greater than or equal to this value will be assigned to this directory.
 - `any_file_inside_size_lte`: Accepts a number in bytes (e.g. `1073741824` for `1GB`) and all torrents less than or equal to this value will be assigned to this directory.
 
 ## Advanced Filtering

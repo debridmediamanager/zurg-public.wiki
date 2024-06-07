@@ -4,11 +4,11 @@ Welcome to the zurg Configuration guide. This document will help you set up and 
 
 ## Table of Contents
 
-1. [[Basic Configuration](https://gemini.google.com/app/ed08cbfb782ba2cd#basic-configuration)](#basic-configuration)
-2. [[Directory Definitions and Filters](https://gemini.google.com/app/ed08cbfb782ba2cd#directory-definitions-and-filters)](#directory-definitions-and-filters)
-3. [[Advanced Filtering](https://gemini.google.com/app/ed08cbfb782ba2cd#advanced-filtering)](#advanced-filtering)
-4. [[Regex](https://gemini.google.com/app/ed08cbfb782ba2cd#regex)](#regex)
-5. [[Library Update Trigger](https://gemini.google.com/app/ed08cbfb782ba2cd#library-update-trigger)](#library-update-trigger)
+1. [Basic Configuration](#basic-configuration)
+2. [Directory Definitions and Filters](#directory-definitions-and-filters)
+3. [Advanced Filtering](#advanced-filtering)
+4. [Regex](#regex)
+5. [Library Update Trigger](#library-update-trigger)
 
 ## Basic Configuration
 

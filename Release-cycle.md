@@ -4,6 +4,6 @@ Going forward, we'll adopt [semantic versioning](https://semver.org/), or at lea
 
 The next version will be `v0.10.0`. Before we reach this, there will be three release candidates: `v0.10.0-rc.1`, `v0.10.0-rc.2` (already released), and `v0.10.0-rc.3` (upcoming). These will be available exclusively to sponsors on GitHub and Patreon. The binaries and Docker images are hosted on our private repo at https://github.com/debridmediamanager/zurg.
 
-Each release candidate will include features planned for the public `v0.10.0` release. During this period, I will also create guides for the new features. After the third release candidate is deemed stable by myself and the sponsors, `v0.10.0` will be released publicly and for free on our public repo at https://github.com/debridmediamanager/zurg-testing, including both binary and Docker image.
+Each release candidate will include features planned for the public `v0.10.0` release. During this period, I will also create guides for the new features (some content will only be available to sponsors). After the third release candidate is deemed stable by myself and the sponsors, `v0.10.0` will be released publicly and for free on our public repo at https://github.com/debridmediamanager/zurg-testing, including both binary and Docker image.
 
-Once `v0.10.0` is out, I'll immediately begin work on `v0.11.0`, continuing the cycle.
+Once `v0.10.0` is out, I'll immediately begin work on `v0.11.0-rc.1`, continuing the cycle.

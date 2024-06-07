@@ -107,14 +107,25 @@ Each directory can have:
 - `group_order`: Prioritizes directories within the same group (lower numbers have higher priority).
 - `filters`: A list of conditions to determine which torrents belong in this directory.
 - `only_show_the_biggest_file`: If `true`, only the largest file in the torrent will be shown.
+- `only_show_files_with_size_lte`: Only show files with a size less than or equal to the given value (in bytes).
+- `only_show_files_with_size_gte`: Only show files with a size greater than or equal to the given value (in bytes).
 
 ### Filter Types
 
+- `id`: Filter by torrent ID.
 - `regex`: Filter by torrent name using a regular expression.
-- `any_file_inside_regex`: Filter based on file names within the torrent.
+- `contains`, `contains_strict`: Filter by whether the torrent name contains a specific substring (case-insensitive or case-sensitive).
+- `not_regex`, `not_contains`, `not_contains_strict`: Filter by excluding torrents matching a regex or containing specific substrings.
+- `size_gte`, `size_lte`: Filter by torrent size (greater than or equal to, less than or equal to) in bytes.
+- `any_file_inside_regex`, `any_file_inside_contains`, `any_file_inside_contains_strict`, `any_file_inside_not_regex`, `any_file_inside_not_contains`, `any_file_inside_not_contains_strict`: Apply filtering to the names of files within the torrent.
+- `any_file_inside_size_gte`, `any_file_inside_size_lte`: Filter by the size of files within the torrent.
 - `has_episodes`: Detect torrents containing a sequence of episodes (e.g., TV shows).
-- `is_music`: Detect if a torrent is music
-- `media_info_duration_gte`: Check if media duration is greater than or equal to the given seconds.
+- `is_music`: Detect whether a torrent is music.
+- `media_info_resolution`: Filter by media resolution (e.g., "8k", "4k", "1080p").
+- `media_info_bit_rate_gte`, `media_info_bit_rate_lte`, `media_info_video_bit_rate_gte`, `media_info_video_bit_rate_lte`, `media_info_audio_bit_rate_gte`, `media_info_audio_bit_rate_lte`: Filter by bit rate of the entire media, video, or audio.
+- `media_info_duration_gte`, `media_info_duration_lte`: Filter by media duration (greater than or equal to, less than or equal to) in seconds.
+- `media_info_with_audio_language`, `media_info_without_audio_language`: Filter by the presence or absence of specific audio languages (use 3-character language codes).
+- `media_info_with_subtitle_language`, `media_info_without_subtitle_language`: Filter by the presence or absence of specific subtitle languages (use 3-character language codes).
 - `and`, `or`: Combine multiple filter conditions.
 
 ## Advanced Filtering

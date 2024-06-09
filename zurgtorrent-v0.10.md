@@ -7,3 +7,5 @@ Starting from version 0.10.0, zurgtorrent files will be essential for Zurg setup
 2. **Dump Folder**: Any zurgtorrent files placed here, even if not in your RD torrent library, will appear in Zurg. **Zurg will mimic or copy the folder hierarchy of zurgtorrent files inside the dump folder**. For example, if you place a zurgtorrent file under folderB, which is under folderA, it will appear the same in the WebDAV endpoint: folderA > folderB > torrent folder > and the files inside that torrent. If you want to import someone else’s library, simply copy all zurgtorrent files from their data folder to your dump folder. Ideally, these files should contain media information as well. The only difference with dumped zurgtorrent files is that they do not get repaired.
 
    **Zurgtorrent files are portable and can be used in any Zurg setups running version 0.10.0 or later**. This means you can easily share or transfer torrent information across different setups by copying the zurgtorrent files.
+
+In the future, **DMM will allow you to download the zurgtorrent of a given torrent with media info**, providing even more flexibility and ease of use.

@@ -153,7 +153,7 @@ Regular expressions (regex) define patterns for filtering. Use flags like `i` (c
 
 The `on_library_update` directive allows you to trigger actions (like refreshing your Plex library) when changes are detected. Replace placeholders with your actual values.
 
-## Sample Configuration
+## Sample Config
 
 Here's a more detailed sample configuration:
 

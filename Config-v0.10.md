@@ -1,3 +1,5 @@
+Here's the updated documentation incorporating the sample configuration you provided:
+
 # zurg Configuration Documentation
 
 Welcome to the zurg Configuration guide. This document will help you set up and understand the `config.yaml` file for configuring your media library directory structure.
@@ -9,6 +11,7 @@ Welcome to the zurg Configuration guide. This document will help you set up and 
 3. [Advanced Filtering](#advanced-filtering)
 4. [Regex](#regex)
 5. [Library Update Trigger](#library-update-trigger)
+6. [Sample Config](#sample-config)
 
 ## Basic Configuration
 
@@ -19,14 +22,14 @@ Here's a sample version of a zurg configuration:
 zurg: v1
 
 # Provide your Real-Debrid API token
-token: YOUR_RD_API_TOKEN 
+token: YOUR_RD_API_TOKEN # https://real-debrid.com/apitoken
 
 # Proxy settings (if needed)
 # proxy: http://user:pass@your-http-proxy.com:8080
 # proxy: https://user:pass@your-https-proxy.com:8080
 # proxy: socks5://user:pass@your-socks5-proxy.com:1080
 
-# secure your zurg deployment (optional)
+# Secure your zurg deployment (optional)
 # username:
 # password:
 
@@ -42,9 +45,9 @@ addl_playable_extensions:
 - flac
 
 # (Optional) Script to run when the library is updated
-# for windows
+# For Windows
 # on_library_update: '& powershell -ExecutionPolicy Bypass -File .\plex_update.ps1 --% "$args"'
-# for linux/mac
+# For Linux/Mac
 # on_library_update: sh plex_update.sh "$@"
 ```
 
@@ -66,39 +69,39 @@ Define directories and their filtering rules under the `directories` key:
 ```yaml
 directories:
 
- audiobooks:
-  group_order: 5
-  group: media
-  filters:
-   - and:
-    - is_music: true
-    - media_info_duration_gte: 600
+  audiobooks:
+    group_order: 5
+    group: media
+    filters:
+      - and:
+        - is_music: true
+        - media_info_duration_gte: 600
 
- music:
-  group_order: 10
-  group: media
-  filters:
-   - is_music: true
+  music:
+    group_order: 10
+    group: media
+    filters:
+      - is_music: true
 
- anime:
-  group_order: 15
-  group: media
-  filters:
-   - regex: /\b[a-fA-F0-9]{8}\b/
-   - any_file_inside_regex: /\b[a-fA-F0-9]{8}\b/
+  anime:
+    group_order: 15
+    group: media
+    filters:
+      - regex: /\b[a-fA-F0-9]{8}\b/
+      - any_file_inside_regex: /\b[a-fA-F0-9]{8}\b/
 
- shows:
-  group_order: 20
-  group: media
-  filters:
-   - has_episodes: true
+  shows:
+    group_order: 20
+    group: media
+    filters:
+      - has_episodes: true
 
- movies:
-  group_order: 25
-  group: media
-  only_show_the_biggest_file: true
-  filters:
-   - regex: /.*/
+  movies:
+    group_order: 25
+    group: media
+    only_show_the_biggest_file: true
+    filters:
+      - regex: /.*/
 ```
 
 Each directory can have:
@@ -134,12 +137,12 @@ Use nested `and` and `or` to create complex filter logic:
 
 ```yaml
 filters:
- - and:
-  - contains: keyword1
-  - not_contains: keyword2
- - or:
-  - contains_strict: Keyword3
-  - any_file_inside_regex: /pattern/i
+  - and:
+      - contains: keyword1
+      - not_contains: keyword2
+  - or:
+      - contains_strict: Keyword3
+      - any_file_inside_regex: /pattern/i
 ```
 
 ## Regex
@@ -149,5 +152,78 @@ Regular expressions (regex) define patterns for filtering. Use flags like `i` (c
 ## Library Update Trigger
 
 The `on_library_update` directive allows you to trigger actions (like refreshing your Plex library) when changes are detected. Replace placeholders with your actual values.
+
+## Sample Configuration
+
+Here's a more detailed sample configuration:
+
+```yaml
+# Zurg configuration version
+zurg: v1
+token: YOUR_RD_API_TOKEN # https://real-debrid.com/apitoken
+
+# Each token in RD allows some amount of bandwidth daily
+# If you need to go over past this limit (e.g. Plex extensive analysis)
+# you can buy a new RD account and specify the token here
+# download_tokens:
+# - ANOTHER_RD_API_TOKEN
+# - ANOTHER_RD_API_TOKEN_2
+
+# Do not change this if you are running it inside a docker container
+# host: "[::]"
+# port: 9999
+
+# You can protect your zurg server with username+password auth
+# username: yowmamasita
+# password: 1234
+
+# You can proxy all zurg requests like this:
+# proxy: "http://[username:password@]host:port"
+# proxy: "https://[username:password@]host:port"
+# proxy: "socks5://[username:password@]host:port"
+
+# BEWARE! THERE CAN ONLY BE 1 INSTANCE OF ZURG THAT SHOULD REPAIR YOUR TORRENTS
+enable_repair: true
+# Action to take when encountering RAR files (extract, delete, or none)
+rar_action: extract
+# Add file extensions that you want to be considered playable (not moved to the unplayable directory)
+addl_playable_extensions:
+- mp3
+- flac
+
+# How often should zurg look for broken torrents and repair them?
+# repair_every_mins: 60
+
+# How often should zurg remount all your downloads?
+# downloads_every_mins: 720
+
+# How often should zurg dump your zurgtorrent files to the dump folder?
+# dump_torrents_every_mins: 1440
+
+# RD API timeout setting
+# api_timeout_secs: 60
+
+# RD download timeout setting
+# download_timeout_secs: 10
+
+# API response failures until considered failed
+# retries_until_failed: 2
+
+# Every time zurg runs, it will
+# cache_network_test_results: false
+
+# This is useful for ensuring Plex adds your new content immediately
+# Uncomment the next line for triggering a partial scan
+# on_library_update: sh plex_update.sh "$@"
+# on_library_update: '& C:\zurg\plex_udpdate.ps1 $args'
+on_library_update: |
+  for arg in "$@"
+  do
+      echo "detected update on: $arg"
+  done
+
+# In order to use media_info_* filters, your torrents need to be analyzed first
+auto_analyze_new_torrents: true
+```
 
 ## Happy organizing!

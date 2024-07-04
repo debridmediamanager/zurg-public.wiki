@@ -224,6 +224,86 @@ on_library_update: |
 
 # In order to use media_info_* filters, your torrents need to be analyzed first
 auto_analyze_new_torrents: true
+
+# List of directory definitions and their filtering rules
+directories:
+  # Configuration for anime shows
+  anime:
+    group: media # directories on different groups have duplicates of the same torrent
+    group_order: 10 # group order = priority, it defines who eats first on a group
+    filters:
+      - and: # you can use nested 'and' & 'or' conditions
+        - has_episodes: true # intelligent detection of episode files inside a torrent
+        - any_file_inside_regex: /^\[/ # usually anime starts with [ e.g. [SubsPlease]
+        - any_file_inside_not_regex: /s\d\de\d\d/i # and usually anime doesn't use SxxExx
+
+  shows:
+    group: media
+    group_order: 20
+    filters:
+      - has_episodes: true  # intelligent detection of episode files inside a torrent
+
+  movies:
+    group: media  # because anime, shows and movies are in the same group,
+    group_order: 30 # and anime and shows has a lower group_order number than movies, all torrents that doesn't fall into the previous 2 will fall into movies
+    only_show_the_biggest_file: true # let's not show the other files besides the movie itself
+    filters:
+      - regex: /.*/ # you cannot leave a directory without filters because it will not have any torrents in it
+
+  # media info directories
+
+  # when you use media_info filters group_order doesn't matter anymore
+  # just make sure they are on unique groups
+  # in future versions (0.10rc3+), you can opt to omit group completely
+
+  "4k english shows":
+    filters:
+      - and:
+        - media_info_with_audio_language: eng
+        - media_info_resolution: 4k
+        - has_episodes: true
+
+  "4k foreign shows":
+    filters:
+      - and:
+        - media_info_without_audio_language: eng
+        - media_info_with_subtitle_language: eng
+        - media_info_resolution: 4k
+        - has_episodes: true
+
+  "4k english movies":
+    filters:
+      - and:
+        - media_info_with_audio_language: eng
+        - media_info_resolution: 4k
+        - media_info_duration_gte: 3600 # 60 mins
+
+  "4k foreign movies":
+    filters:
+      - and:
+        - media_info_without_audio_language: eng
+        - media_info_with_subtitle_language: eng
+        - media_info_resolution: 4k
+        - media_info_duration_gte: 3600 # 60 mins
+
+  "1080p movies":
+    filters:
+      - and:
+        - media_info_resolution: 1080p
+
+  "low resolution":
+    filters:
+      - media_info_resolution: 720p
+      - media_info_resolution: 480p
+      - media_info_resolution: 360p
+      - media_info_resolution: 240p
+      - media_info_resolution: 144p
+
+  "audiobooks":
+    filters:
+      - and:
+        - any_file_inside_regex: /\.(mp3|m4b)$/
+        - media_info_duration_gte: 600 # 10 mins
 ```
 
 ## Happy organizing!

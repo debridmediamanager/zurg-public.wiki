@@ -44,6 +44,8 @@ addl_playable_extensions:
 - mp3
 - flac
 
+cache_network_test_results: true
+
 # (Optional) Script to run when the library is updated
 # For Windows
 # on_library_update: '& powershell -ExecutionPolicy Bypass -File .\plex_update.ps1 --% "$args"'
@@ -60,6 +62,7 @@ In this configuration:
 - `enable_repair`: If set to `true`, zurg will attempt to repair torrents.
 - `rar_action`: Specify what to do with RAR archives ('extract', 'delete', or 'none'). If set to 'extract', `enable_repair` must also be true.
 - `addl_playable_extensions`: List additional file extensions to consider as playable media.
+- `cache_network_test_results`: Saves the network test results in a file so that it doesn't run every time zurg starts.
 - `on_library_update`: (Optional) Provide a script to execute when zurg detects a library update.
 
 ## Directory Definitions and Filters
@@ -209,7 +212,8 @@ addl_playable_extensions:
 # API response failures until considered failed
 # retries_until_failed: 2
 
-# Every time zurg runs, it will
+# Every time zurg runs, it will do tests checking RD download servers reachability
+# this setting saves the results in a file so it doesn't run every startup
 # cache_network_test_results: false
 
 # This is useful for ensuring Plex adds your new content immediately

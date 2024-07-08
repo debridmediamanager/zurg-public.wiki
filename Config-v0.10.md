@@ -214,7 +214,7 @@ addl_playable_extensions:
 
 # Every time zurg runs, it will do tests checking RD download servers reachability
 # this setting saves the results in a file so it doesn't run every startup
-# cache_network_test_results: false
+cache_network_test_results: true
 
 # This is useful for ensuring Plex adds your new content immediately
 # Uncomment the next line for triggering a partial scan

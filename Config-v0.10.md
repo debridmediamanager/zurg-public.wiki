@@ -39,7 +39,7 @@ enable_repair: true
 # Action to take when encountering RAR files (extract, delete, or none)
 rar_action: extract
 
-# Add file extensions that you want to be considered playable (not moved to the unplayable directory)
+# Add file extensions that you want to be considered playable and extracted from rar's (not moved to the unplayable directory)
 addl_playable_extensions:
 - mp3
 - flac
@@ -61,7 +61,7 @@ In this configuration:
 - `username` and `password`: (Optional) Set credentials to protect your zurg endpoints.
 - `enable_repair`: If set to `true`, zurg will attempt to repair torrents.
 - `rar_action`: Specify what to do with RAR archives ('extract', 'delete', or 'none'). If set to 'extract', `enable_repair` must also be true.
-- `addl_playable_extensions`: List additional file extensions to consider as playable media.
+- `addl_playable_extensions`: List additional file extensions to extract from rar archives and consider as playable media.
 - `cache_network_test_results`: Saves the network test results in a file so that it doesn't run every time zurg starts.
 - `on_library_update`: (Optional) Provide a script to execute when zurg detects a library update.
 
@@ -189,7 +189,7 @@ token: YOUR_RD_API_TOKEN # https://real-debrid.com/apitoken
 enable_repair: true
 # Action to take when encountering RAR files (extract, delete, or none)
 rar_action: extract
-# Add file extensions that you want to be considered playable (not moved to the unplayable directory)
+# Add file extensions that you want to be considered playable and extracted from rar's (not moved to the unplayable directory)
 addl_playable_extensions:
 - mp3
 - flac

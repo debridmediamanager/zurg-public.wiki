@@ -1,3 +1,13 @@
+# 13.07.2024
+
+This release is aptly named `v0.9.3-final`.
+
+Added `api_rate_limit_per_minute`, default value is `250`
+
+Added `torrents_rate_limit_per_minute`, default value is `60`
+
+Enjoy!
+
 # 17.02.2024
 
 I've not fully healthy yet but wanted to share a more stable setup I've been running for a few days now: `v0.9.3-hotfix.10`

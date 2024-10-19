@@ -1,5 +1,3 @@
-Here's the updated documentation incorporating the sample configuration you provided:
-
 # zurg Configuration Documentation
 
 Welcome to the zurg Configuration guide. This document will help you set up and understand the `config.yaml` file for configuring your media library directory structure.

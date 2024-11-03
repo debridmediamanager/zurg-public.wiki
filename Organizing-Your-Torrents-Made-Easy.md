@@ -1,4 +1,4 @@
-Managing a large collection of torrents can feel like trying to organize a messy closet. Just as you’d sort clothes by type or season, you can organize your torrents into specific folders using directory configurations. This guide combines two comprehensive tutorials to help you set up an efficient system, using simple analogies to make complex ideas easy to grasp.
+Managing a large collection of torrents can feel like trying to organize a messy closet. Just as you’d sort clothes by type or season, you can organize your torrents into specific folders using directory configurations. This document will guide you to set up an efficient media collection.
 
 ## Understanding Directory Configuration
 

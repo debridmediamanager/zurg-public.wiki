@@ -1,3 +1,13 @@
+# 09.08.2026
+
+`v1.0.0` is out, and it is public and free — the first stable release since `v0.9.3-final` in July 2024.
+
+The `v0.10.0` line that was planned to follow it never shipped as a stable release. It stopped at `v0.10.0-rc.4-1`, and everything in it went out in this one instead.
+
+What the public build gives you is documented in the [README](https://github.com/debridmediamanager/zurg-public) and across this wiki: a directory structure you define yourself with [filters](./Config) on name, contents, size and age; on-demand [repair](./Repair) of dead links, with no background polling of the Real-Debrid API; the dashboard at `localhost:9999/config/`; `rclone` and `ffprobe` downloaded automatically on first run; rclone mounting from inside the Docker container; and Windows support through WinFsp.
+
+Everything after this is being built in the nightlies, announced on Patreon as [zurg 2.0](https://www.patreon.com/debridmediamanager/posts/zurg-2-0-your-as-166882907): your Real-Debrid, AllDebrid, TorBox and Usenet libraries, all as one drive on your computer. Nightlies are sponsor builds — [Release cycle](./Release-cycle#getting-nightly-access) has the steps for getting at them.
+
 # 13.07.2024
 
 This release is aptly named `v0.9.3-final`.

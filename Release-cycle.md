@@ -1,4 +1,4 @@
-Zurg ships from one codebase on two active channels: **nightly** for sponsors, and **stable** for everyone.
+zurg ships on two channels: **nightly** for sponsors and **stable** for everyone.
 
 ## Where each channel lives
 
@@ -13,32 +13,31 @@ Two names on that table are historical rather than descriptive. The public repo 
 
 A nightly is cut automatically at midnight UTC, and only if something was committed since the previous run. A quiet day produces no build at all, which is why the list has gaps instead of one entry per calendar day.
 
-Each one is versioned `YYYY.MM.DD.HHMM-nightly`, is marked as a pre-release on GitHub, and carries the full set of binaries: Linux (386, amd64, arm v5/v6/v7, arm64, mips, mipsle, mips64, mips64le, ppc64le, s390x), macOS (Intel and Apple Silicon), Windows (386, amd64), and one extra Linux amd64 build compiled with a virtual-memory-limit-patched Go toolchain for hosts that cap how much address space a process may reserve. The Docker image is tagged with the same version.
+Each nightly uses `YYYY.MM.DD.HHMM-nightly` and is a GitHub pre-release. It includes the Linux macOS and Windows builds. Its Docker image uses the same version.
 
 A nightly's release notes are the changelog for the work that went into it, so they are the place to read what actually changed.
 
-This is also where everything beyond Real-Debrid lives today — the AllDebrid, TorBox and Usenet backends are in the nightlies and not in v1.0.0.
+Nightlies also include the AllDebrid TorBox and Usenet backends. Stable v1.0.0 is Real-Debrid only.
 
 ## Getting nightly access
 
-Access is granted to a **GitHub account**, so sponsoring is only half of it — the sponsorship has to be linked to the GitHub account that should receive access:
+Access goes to a **GitHub account**. Start at [gatekeeper](https://gatekeeper.debridmediamanager.com/) and link the sponsorship to the account that needs access:
 
-1. Sponsor on [GitHub Sponsors](https://github.com/sponsors/debridmediamanager) or [Patreon](https://www.patreon.com/debridmediamanager).
-2. Go to **[gatekeeper.debridmediamanager.com](https://gatekeeper.debridmediamanager.com/)** and press **Connect GitHub Account**. That is the account that gets access.
-3. If you sponsor through Patreon, press **Connect Patreon Account** as well, so the pledge can be matched to you. Sponsoring through GitHub Sponsors needs no second link.
-4. Press **Complete Registration**.
+1. Press **Connect GitHub** for the account that needs access.
+2. Pay by card there or choose GitHub Sponsors or Patreon. If you choose Patreon press **Connect Patreon** too.
+3. Press **Register**.
 
-Sponsoring on Patreon and stopping there grants nothing, because nothing in a Patreon pledge says which GitHub account is yours. Until the accounts are linked, [github.com/debridmediamanager/zurg](https://github.com/debridmediamanager/zurg) will show a 404 rather than a permission error — that is what a private repo looks like to an account without access, and it is the usual reason people think the link is broken.
+Patreon alone grants no access because it cannot identify your GitHub account. Until the accounts are linked the private repo shows **404**. That is normal for an account without access.
 
-Access is checked against the live sponsorship, so it is removed again when the sponsorship lapses. Gatekeeper can also link a Discord account, which is what grants the Supporter role in the Discord server.
+Access follows the live sponsorship and ends when it lapses. Gatekeeper can also link a Discord account to grant the Sponsor role.
 
-Nightly binaries are on the private repo's releases page. The Docker image is private too, so pulling it needs a GitHub token — there is a [guide for that](https://www.patreon.com/posts/guide-to-pulling-105779285).
+Nightly binaries are on the private repo's Releases page. The Docker image is private too and needs a GitHub token. Follow [the Docker guide](https://www.patreon.com/posts/guide-to-pulling-105779285).
 
 ## Stable
 
-A stable release is cut by pushing a `vX.Y.Z` tag. It publishes to the public repo and pushes `ghcr.io/debridmediamanager/zurg-testing:vX.Y.Z` together with `:latest`, so `latest` on the public image always points at the newest stable and never at a nightly — nightly images go only to the sponsors' image.
+A stable release is cut from a `vX.Y.Z` tag. It publishes to the public repo and to `ghcr.io/debridmediamanager/zurg-testing:vX.Y.Z` and `:latest`. The public `latest` is always stable. Nightlies use the sponsor image.
 
-The current stable is **[v1.0.0](https://github.com/debridmediamanager/zurg-public/releases/tag/v1.0.0)**, released 9 August 2026, and it is mirrored on the sponsors' repo as well so that a sponsor running nightlies does not have to go elsewhere for it. The stable before it was `v0.9.3-final` from July 2024.
+The current stable is **[v1.0.0](https://github.com/debridmediamanager/zurg-public/releases/tag/v1.0.0)**. It is mirrored on the sponsor repo too.
 
 ## Release candidates
 

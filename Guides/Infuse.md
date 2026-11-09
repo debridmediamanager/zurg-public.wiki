@@ -1,9 +1,9 @@
 # How to run zurg in 5 steps for [Infuse](https://firecore.com/infuse) with SFTP
 
-1. Clone this repo `git clone https://github.com/debridmediamanager/zurg-testing.git`
-2. [Add your token](https://real-debrid.com/apitoken) in `config.yml`
+1. Clone the repo with `git clone https://github.com/debridmediamanager/zurg-testing.git`
+2. [Add your token](https://real-debrid.com/apitoken) to `config.yml`
 3. Rename `docker-compose.infuse.yml` to `docker-compose.yml`
-4. Run `docker compose up -d` to start the containers
-5. `echo "ls" | sftp -P 2222 localhost` You're done! If you do edits on your config.yml just do `docker compose restart zurg`.
+4. Start the containers with `docker compose up -d`
+5. Check the mount with `echo "ls" | sftp -P 2222 localhost`
 
-The SFTP server is exposed via port `2222`, and a webdav server is also exposed to your localhost via port `9999`. You can point [Infuse](https://firecore.com/infuse) or any webdav clients to it.
+SFTP uses port `2222`. WebDAV uses `localhost:9999`. Point [Infuse](https://firecore.com/infuse) or another WebDAV client there. After a config change run `docker compose restart zurg`.
